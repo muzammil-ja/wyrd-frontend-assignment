@@ -1,17 +1,23 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>All work · Workspace</title>
+  <meta name="theme-color" content="#f4f1e6">
+  <title>All Work · Workspace</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <aside class="sidebar">
-    <div class="brand">Workspace</div>
+    <div class="brand">Workspace<span>.</span></div>
+
     <nav>
       <p class="nav-label">Production</p>
       <a class="nav-link is-active" href="#">All work</a>
@@ -26,31 +32,177 @@
       <a class="nav-link" href="#">Admin</a>
       <a class="nav-link" href="#">Hiring</a>
     </nav>
+
+    <div class="sidebar-footer">
+      <span class="live-dot"></span>
+      Production workspace
+    </div>
   </aside>
 
   <main class="main">
-    <header class="page-head">
-      <p class="eyebrow">Production</p>
-      <h1>All work</h1>
-      <p class="subtitle" id="subtitle"></p>
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Production / Overview</p>
+        <h1>Good morning.</h1>
+        <p class="subtitle" id="subtitle">Your team's work at a glance.</p>
+      </div>
+
+      <button class="theme-toggle" id="theme-toggle" type="button">
+        <span id="theme-icon">☾</span>
+        <span id="theme-label">Dark mode</span>
+      </button>
     </header>
 
-    <table class="work-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Client</th>
-          <th>Brand</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Priority</th>
-          <th>Owners</th>
-          <th>Due</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
+    <section class="summary-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">The big picture</p>
+          <h2>Today's overview</h2>
+        </div>
+        <span class="date-label" id="today-label"></span>
+      </div>
+
+      <div class="summary-grid">
+        <article class="summary-card overdue-card">
+          <p class="card-label">Overdue work</p>
+          <p class="card-number" id="overdue-count">—</p>
+          <p class="card-note">Needs attention</p>
+        </article>
+
+        <article class="summary-card blocked-card">
+          <p class="card-label">Blocked</p>
+          <p class="card-number" id="blocked-count">—</p>
+          <p class="card-note">Waiting to move forward</p>
+        </article>
+
+        <article class="summary-card today-card">
+          <p class="card-label">Due today</p>
+          <p class="card-number" id="due-today-count">—</p>
+          <p class="card-note">Deadline is today</p>
+        </article>
+
+        <article class="summary-card progress-card">
+          <p class="card-label">In progress</p>
+          <p class="card-number" id="progress-count">—</p>
+          <p class="card-note">Currently being worked on</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="attention-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Your next moves</p>
+          <h2>Needs your attention</h2>
+        </div>
+        <span class="section-hint">Prioritised for today</span>
+      </div>
+
+      <div class="attention-grid">
+        <article class="attention-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Work to unblock</h3>
+              <p>Jobs that cannot move forward</p>
+            </div>
+            <span class="panel-count" id="blocked-panel-count">0</span>
+          </div>
+          <div id="blocked-list" class="attention-list"></div>
+        </article>
+
+        <article class="attention-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Start with these</h3>
+              <p>Urgent and overdue priorities</p>
+            </div>
+            <span class="panel-count" id="priority-panel-count">0</span>
+          </div>
+          <div id="priority-list" class="attention-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="work-section">
+      <div class="section-heading work-heading">
+        <div>
+          <p class="eyebrow">Everything in one place</p>
+          <h2>All work</h2>
+          <p class="work-subtitle" id="work-count"></p>
+        </div>
+      </div>
+
+      <div class="filters">
+        <div class="search-box">
+          <span>⌕</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search jobs, clients, owners..."
+            aria-label="Search work"
+          >
+        </div>
+
+        <select id="client-filter" aria-label="Filter by client">
+          <option value="">All clients</option>
+        </select>
+
+        <select id="status-filter" aria-label="Filter by status">
+          <option value="">All statuses</option>
+          <option value="todo">To do</option>
+          <option value="in_progress">In progress</option>
+          <option value="client_review">Client review</option>
+          <option value="blocked">Blocked</option>
+          <option value="done">Done</option>
+        </select>
+
+        <select id="priority-filter" aria-label="Filter by priority">
+          <option value="">All priorities</option>
+          <option value="urgent">Urgent</option>
+          <option value="high">High</option>
+          <option value="normal">Normal</option>
+          <option value="low">Low</option>
+        </select>
+
+        <button id="clear-filters" class="clear-button" type="button">
+          Clear filters
+        </button>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="work-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Work item</th>
+              <th>Client / Brand</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Priority</th>
+              <th>Owners</th>
+              <th>Due date</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-icon">⌕</div>
+          <h3>No work found</h3>
+          <p>Try changing your search or filters.</p>
+          <button id="empty-clear-filters" class="clear-button" type="button">
+            Clear all filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>Workspace · Production overview</span>
+      <span id="footer-count"></span>
+    </footer>
+
   </main>
 
   <script type="module" src="app.js"></script>
