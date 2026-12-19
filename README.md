@@ -1,58 +1,135 @@
-# Frontend assignment: "What do I do first?"
+# Frontend Assignment: "What do I do first?"
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+This repository is a redesigned version of the All Work production dashboard for Wyrd Media Labs.
 
-![The starting screen](docs/starting-screen.png)
+The original screen displayed 50 jobs across 5 clients with equal visual importance. This redesign makes overdue work, blocked jobs, and today's priorities easier to identify.
 
-All names, clients and brands in this repo are made up.
+All names, clients, and brands in this repository are fictional and come from the provided dataset.
 
-## Your task
+## The 3 Questions
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+A person opening this screen at 10 AM should be able to answer:
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+1. **Which jobs are overdue?** See the overdue count immediately and identify late work.
+2. **What is blocked, and who owns it?** Find blocked jobs together with their assigned owners.
+3. **What should I work on first today?** Identify urgent and overdue jobs from the prioritised section.
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
+## Design Decisions
 
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
+### What I changed
 
-**Time:** about 5 hours in total. Take up to 5 days.
+- **Added a summary overview:** Four cards highlight overdue, blocked, due-today, and in-progress work.
+- **Grouped blocked work:** Created a dedicated section showing blocked jobs, client and brand details, and owners.
+- **Prioritised urgent and overdue work:** Added a "Start with these" section so important jobs are visible without scanning the full table.
+- **Kept the complete work table:** All 50 original work items and their required information remain accessible.
+- **Grouped client and brand information:** Displayed them together to provide better context.
+- **Added search and filters:** Users can search jobs, clients, brands, and owners and filter by client, status, and priority.
+- **Kept navigation separate:** Workspace and client navigation remain in the sidebar rather than competing with the main dashboard.
 
-**AI tools are allowed.** Add a short note on how you used them.
+### What I grouped, moved, or removed
 
-## Run it
+- Grouped blocked jobs together to make work that cannot move forward immediately visible.
+- Moved urgent and overdue work into a dedicated priority section near the top.
+- Moved summary information above the complete work table.
+- Reduced the visual emphasis of secondary navigation and detailed work information.
+- No original work items or required data fields were removed.
 
-No install needed. From this folder:
+## Features
+
+- Real data from the provided JSON files.
+- Four dashboard summary cards.
+- Blocked work section with owner details.
+- Prioritised work section.
+- Search across job IDs, titles, clients, brands, and owners.
+- Functional client, status, and priority filters.
+- Clear filters functionality.
+- Empty search state.
+- Light and dark themes with theme persistence.
+- Responsive laptop and mobile layouts.
+- Normal state with 50 jobs.
+- Overloaded state with 250 jobs (5x the original dataset).
+
+## The Data
+
+The dashboard uses the original provided data:
+
+- `data/work-items.json`: Contains the current date and 50 work items, including ID, title, client, brand, type, status, priority, owners, and due date.
+- `data/people-and-clients.json`: Contains team-member information and client-to-brand mappings.
+
+The `today` value in `work-items.json` is treated as the source of truth for overdue and due-today calculations.
+
+The supplied date is `2026-11-20`.
+
+The original data structure has been preserved. No additional data fields were required.
+
+## Run It
+
+No installation or build step is needed. This project uses HTML, CSS, and JavaScript.
+
+From the project folder, run:
+
+```bash
+python -m http.server 8000
+```
+
+Alternatively:
 
 ```bash
 python3 -m http.server 8000
-# or: npx serve .
 ```
 
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
+Or:
 
-## The data
+```bash
+npx serve .
+```
 
-- `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
-- `data/people-and-clients.json`: who the initials belong to, and each client's brands.
+Then open:
 
-You may add fields if your design needs them; say which and why.
+`http://localhost:8000`
 
-## How to submit
+Opening `index.html` directly using `file://` will not load the JSON data because browsers restrict fetch requests from local files.
 
-1. Click **Use this template** (or fork) to make your own copy, and work there. Please don't open pull requests against this repo.
-2. Commit as you go: we read your commit history to see how the design changed.
-3. Deploy it (Vercel, Netlify or GitHub Pages) and send us:
-   - the link to your repo
-   - the live link
-   - a short note (max 1 page): your 3 questions, and what you removed, grouped and moved, and why.
+## Testing
 
-## What we look at
+The following scenarios were tested locally:
 
-- **Clarity and hierarchy:** the 3 questions are answerable at a glance; late work is obvious without reading.
-- **What you cut or grouped, and why:** clear reasons tied to what the person needs.
-- **Built page quality:** the live link works on phone and laptop, with real data and both themes.
-- **States and real data:** empty and overloaded states handled well.
-- **Consistency:** the same spacing, type sizes and colours throughout.
+| Test | Result |
+|---|---|
+| Normal state (50 jobs) | Passed |
+| Client filter | Passed |
+| Search by job ID and brand | Passed |
+| Status filter | Passed |
+| Priority filter | Passed |
+| Clear filters | Passed |
+| Dark and light themes | Passed |
+| Theme persistence after refresh | Passed |
+| Empty search state | Passed |
+| Overloaded state (250 jobs) | Passed |
+| Mobile responsiveness | Passed |
+| Horizontal overflow on mobile | No overflow observed |
+
+### Overloaded State
+
+To test the 5x dataset, open:
+
+`http://localhost:8000/?load=5x`
+
+This displays 250 work items using the original dataset repeated five times, with unique IDs for duplicated records.
+
+## AI Usage Note
+
+AI tools were used as development assistance for:
+
+- Brainstorming the three key dashboard questions and information hierarchy.
+- Assistance with HTML, CSS, and JavaScript implementation.
+- Reviewing search, filtering, summary calculations, and responsive behaviour.
+- Preparing the testing checklist and README documentation.
+
+The implementation was reviewed and tested locally against the supplied data and assignment requirements.
+
+## How to Submit
+
+- **GitHub Repository:** https://github.com/muzammil-ja/wyrd-frontend-assignment
+- **Live Link:** To be added after deployment.
+
